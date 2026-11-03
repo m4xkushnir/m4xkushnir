@@ -2,7 +2,7 @@
 
 Backend and systems engineer. I build deterministic, event-sourced backends in async Python, and reach for Rust when a benchmark says it's worth it.
 
-Since December 2022 I've been the sole engineer of [Ventute](https://ventute.com), an AI business-simulation platform in production with real users. I designed and wrote the whole backend, from the simulation kernel to deployment and monitoring. I'm based in Varese, Italy, and moving to Birmingham, UK in November 2026.
+Since December 2022 I've been the sole engineer of [Ventute](https://ventute.com), an AI business-simulation platform in production with real users. I designed and wrote the whole backend, from the simulation kernel to deployment and monitoring. Lately I've also been building security and evaluation tooling for AI agents: what they install, how they fail, and how to tell. I'm based in Varese, Italy, and moving to Birmingham, UK in November 2026.
 
 ## About me
 
@@ -28,10 +28,23 @@ I speak English, Italian and Ukrainian.
 - I measure before I optimise, and I'm happy to throw away work when the numbers say so.
 - When I fix a bug, I look for the whole class of bug. Ventute has a CI-checked taxonomy of bug classes for exactly this.
 
+## Projects
+
+- **[honeyrun](https://github.com/m4xkushnir/honeyrun)** ![stars](https://img.shields.io/github/stars/m4xkushnir/honeyrun?style=flat&label=%E2%98%85): run an untrusted repo, npm or PyPI package, or MCP server in a gVisor sandbox full of fake keys, and see what it truly reaches for. It calls every MCP tool, replays the run 45 days in the future to catch time bombs, intercepts HTTPS inside the sandbox, and ends in one line: LOOKS SAFE, UNCLEAR or NOT SAFE. Works with Claude Code, Codex, Cursor and Gemini CLI.
+- **[findings-triage](https://github.com/m4xkushnir/findings-triage)**: a triage layer for Semgrep, Trivy and Gitleaks output, with stable fingerprints, cross-scanner dedup, audited suppressions, bounded LLM enrichment and replayable reports.
+- **[cs-agent-regress](https://github.com/m4xkushnir/cs-agent-regress)**: a deterministic regression harness for LLM customer-service agents, with a failure analysis of 1,368 public τ-bench retail conversations.
+- **[run-debugger-evals](https://github.com/m4xkushnir/run-debugger-evals)**: an eval harness for an agent skill that diagnoses failed agent runs, measuring accuracy, variance, cost and routing across Haiku, Sonnet and Opus on synthetic data.
+- **[ventute-labs](https://github.com/m4xkushnir/ventute-labs)**: standalone, offline tooling for Ventute: scenario generation and output evaluation.
+
 ## Open source
 
-- **vLLM** [#51560](https://github.com/vllm-project/vllm/pull/51560) (open): model initialisation now fails fast with a clear error on unsupported GPU architectures, instead of an opaque runtime failure later on.
-- **RESTHeart** (SoftInstigate's open-source MongoDB backend): reported two access-control vulnerabilities in per-user read filters and change streams, fixed in the [9.8.2 security release](https://github.com/SoftInstigate/restheart/releases/tag/9.8.2). I also prototyped Python plugins on GraalPy and contributed design review to the Python SDK [RFC #759](https://github.com/SoftInstigate/restheart/issues/759).
+- **QueryFlux** (multi-engine SQL query router in Rust): access control now denies `EXECUTE` and `PREPARE` ([#384](https://github.com/lakeops-org/queryflux/pull/384)), keeps sqlglot off async workers ([#385](https://github.com/lakeops-org/queryflux/pull/385)) and ends an executing query exactly once ([#386](https://github.com/lakeops-org/queryflux/pull/386)), all merged. Keeping capacity leases of running queries on shutdown is in review ([#387](https://github.com/lakeops-org/queryflux/pull/387)).
+- **AnyIO**: fixed `groupby()` splitting identical keys that don't compare equal to themselves ([#1447](https://github.com/agronholm/anyio/pull/1447), merged); `lru_cache(None)` silently capping the cache at 128 is in review ([#1446](https://github.com/agronholm/anyio/pull/1446)).
+- **RESTHeart** (SoftInstigate's open-source MongoDB backend): reported two access-control vulnerabilities in per-user read filters and change streams, fixed in the [9.8.2 security release](https://github.com/SoftInstigate/restheart/releases/tag/9.8.2). I also prototyped Python plugins on GraalPy ([#779](https://github.com/SoftInstigate/restheart/pull/779)) and contributed design review to the Python SDK [RFC #759](https://github.com/SoftInstigate/restheart/issues/759).
+- **Claude Agent SDK for Python**: keep stdin open after `ClaudeSDKClient.connect()` with a message stream ([#1444](https://github.com/anthropics/claude-agent-sdk-python/pull/1444), in review).
+- **τ²-bench**: the text user simulator now waits until an agreed action has actually been completed ([#702](https://github.com/sierra-research/tau2-bench/pull/702), in review).
+- **Resend Python SDK**: `HTTPXClient` can use a caller-owned `httpx.AsyncClient` ([#307](https://github.com/resend/resend-python/pull/307)), and 401/403 validation errors map to `ValidationError` ([#305](https://github.com/resend/resend-python/pull/305)), both in review.
+- **vLLM**: serve Inkling on SM12x GPUs through the Triton attention fallback ([#51560](https://github.com/vllm-project/vllm/pull/51560), in review).
 
 ## Standalone examples
 
@@ -47,6 +60,7 @@ Small, runnable versions of patterns from Ventute, with the domain logic removed
 **Backend:** FastAPI, Pydantic v2, async SQLAlchemy, asyncpg, Alembic, GraphQL
 **Data:** PostgreSQL (Neon), Redis
 **Infrastructure:** Docker, Kubernetes, Terraform, Prometheus, Grafana, feature flags
+**Security:** gVisor sandboxing, supply-chain analysis, Semgrep, Trivy, Gitleaks, Sigstore
 
 ## Background
 
