@@ -4,7 +4,7 @@
 
 **Backend and systems engineer.** Deterministic, event-sourced backends in async Python, and Rust when a benchmark says it's worth it.
 
-[![Ventute](https://img.shields.io/badge/Ventute-sole%20engineer%20since%202022-0969da?style=flat-square)](https://ventute.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Maxim%20Kushnir-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/maxim-kushnir-7a78993a2/) ![Location](https://img.shields.io/badge/based%20in-Birmingham%2C%20UK-555?style=flat-square) ![Languages](https://img.shields.io/badge/speaks-English%20%C2%B7%20Italian%20%C2%B7%20Ukrainian-555?style=flat-square)
+[![Ventute](https://img.shields.io/badge/Ventute-sole%20engineer%20since%202022-0969da?style=flat-square)](https://ventute.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Maxim%20Kushnir-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/maxim-kushnir-7a78993a2/) ![Location](https://img.shields.io/badge/based%20in-Varese%2C%20Italy-555?style=flat-square) ![Languages](https://img.shields.io/badge/speaks-English%20%C2%B7%20Italian%20%C2%B7%20Ukrainian-555?style=flat-square)
 
 <br>
 <img src="https://skillicons.dev/icons?i=python,rust,cpp,fastapi,postgres,redis,docker,kubernetes,terraform,prometheus,grafana,java&perline=12" alt="Python, Rust, C++, FastAPI, PostgreSQL, Redis, Docker, Kubernetes, Terraform, Prometheus, Grafana, Java">
